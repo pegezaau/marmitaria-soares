@@ -478,3 +478,83 @@ function refreshCart(){
     var id = el.getAttribute('data-id');
     var q = cart[id] || 0;
     if(q > 0){
+          var name = el.getAttribute('data-name');
+      var price = parseFloat(el.getAttribute('data-price'));
+      var line = price * q;
+      total += line;
+      lines.push('<div class="cart-line"><span><span class="cl-name">' + name + '</span> <span class="cl-qty">x' + q + '</span></span><span><span class="cl-total">' + fmt(line) + '</span> <button type="button" class="cl-rm" data-rm="' + id + '" aria-label="Remover item">Remover</button></span></div>');
+    }
+  });
+  if(lines.length === 0){
+    box.innerHTML = '<p class="cart-empty">Nenhum item ainda. Toque em + no cardápio para montar seu pedido.</p>';
+    totalBox.style.display = 'none';
+  } else {
+    box.innerHTML = lines.join('');
+    document.getElementById('totalValue').textContent = fmt(total);
+    totalBox.style.display = 'flex';
+  }
+  document.querySelectorAll('.cl-rm').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.getAttribute('data-rm');
+      cart[id] = 0;
+      var el = document.querySelector('.item[data-id="' + id + '"]');
+      if(el){ el.querySelector('.qty').textContent = '0'; }
+      refreshCart();
+    });
+  });
+}
+items().forEach(function(el){
+  var id = el.getAttribute('data-id');
+  cart[id] = 0;
+  el.querySelector('.plus').addEventListener('click', function(){
+    cart[id]++;
+    el.querySelector('.qty').textContent = cart[id];
+    refreshCart();
+  });
+  el.querySelector('.minus').addEventListener('click', function(){
+    if(cart[id] > 0){ cart[id]--; }
+    el.querySelector('.qty').textContent = cart[id];
+    refreshCart();
+  });
+});
+document.getElementById('orderBtn').addEventListener('click', function(){
+    var nome = document.getElementById('cNome').value.trim();
+  var parts = [];
+  var total = 0;
+  items().forEach(function(el){
+    var id = el.getAttribute('data-id');
+    var q = cart[id] || 0;
+    if(q > 0){
+      var name = el.getAttribute('data-name');
+      var price = parseFloat(el.getAttribute('data-price'));
+      var line = price * q;
+      total += line;
+      parts.push(q + 'x ' + name + ' - ' + fmt(line));
+    }
+  });
+  if(parts.length === 0){
+    alert('Escolha ao menos um item do cardápio para montar seu pedido.');
+    document.getElementById('cardapio').scrollIntoView({behavior:'smooth'});
+    return;
+  }
+  var texto = 'Olá, Marmitaria Soares, tudo bem? Quero fazer um pedido:';
+  if(nome){ texto += '\nMeu nome é ' + nome + '.'; }
+  texto += '\n\n' + parts.join('\n');
+  texto += '\n\nTotal: ' + fmt(total);
+  var pagto = document.querySelector('input[name="pagto"]:checked');
+  texto += '\nPagamento: ' + (pagto ? pagto.value : 'Pix');
+  var obs = document.getElementById('cObs').value.trim();
+  if(obs){ texto += '\nObservações: ' + obs; }
+  window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(texto), '_blank');
+});
+document.getElementById('menuBtn').addEventListener('click', function(){
+  document.getElementById('mainNav').classList.toggle('open');
+});
+document.querySelectorAll('#mainNav a').forEach(function(a){
+  a.addEventListener('click', function(){ document.getElementById('mainNav').classList.remove('open'); });
+});
+document.querySelectorAll('.faq-item').forEach(function(item){
+  item.querySelector('.faq-q').addEventListener('click', function(){
+    var ans = item.querySelector('.faq-a');
+    var open = item.classList.toggle('open');
+    ans.style.maxHeight = open ? ans.scrollHeight + 'px' : '0';
