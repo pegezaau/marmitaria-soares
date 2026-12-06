@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marmitaria Soares | Marmitas em Itapetininga/SP</title>
+<meta name="description" content="Marmitaria Soares, em Itapetininga/SP. Monte seu pedido no cardápio e envie direto no WhatsApp. Pagamento por Pix.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+:root{--ink:#1e2a1c;--ink-d:#141d15;--ink-m:#2a3a28;--fire:#2e7d32;--amber:#e8a33d;--gold:#c9a227;--ivory:#f8f5ec;--cream:#efe8d6;--mut:#6a6a5e;--line:#ddd5c0}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',system-ui,sans-serif;color:var(--ink);background:var(--ivory);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.12;color:var(--ink)}
+h1 em,h2 em{font-style:italic;font-weight:500;color:var(--fire)}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:800;color:var(--fire)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;font-weight:700;font-size:16px;padding:16px 28px;border-radius:999px;border:0;cursor:pointer;transition:.25s}
+.btn:hover{background:var(--ink-m);transform:translateY(-2px)}
+.btn.fire{background:var(--fire);color:#fff}
+.btn.fire:hover{background:#276b2b}
+.btn .wa-ic{width:20px;height:20px;flex:none}
+.micro{font-size:13px;color:var(--mut);margin-top:12px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pill{font-size:13px;font-weight:700;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+/* header */
+header{position:sticky;top:0;z-index:50;background:var(--ink);border-bottom:1px solid rgba(201,162,39,.35)}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:10px 24px;gap:16px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{height:44px;width:auto;border-radius:8px}
+.brand b{font-family:'Fraunces',serif;font-size:19px;color:#f8f5ec;display:block;line-height:1.1}
+.brand span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.menu-btn{display:none;background:none;border:1px solid rgba(201,162,39,.5);color:var(--ivory);border-radius:10px;padding:9px 12px;font-size:15px;cursor:pointer}
+nav{display:flex;gap:26px;font-weight:600;font-size:14px;color:#eef2e6}
+nav a:hover{color:var(--gold)}
+  .hd .btn{padding:12px 22px;font-size:14px}
+/* hero compacto */
+.hero{padding:28px 0 24px;background:linear-gradient(180deg,#efe8d6 0%,var(--ivory) 100%)}
+.hero-grid{display:grid;grid-template-columns:1fr 320px;gap:40px;align-items:center}
+.hero h1{font-size:clamp(30px,3.6vw,42px);margin:12px 0 8px}
+.hero .sub{font-size:17px;font-weight:800;color:var(--ink);line-height:1.35}
+.hero p.lead{font-size:15px;color:var(--mut);margin-top:10px;max-width:560px}
+.hero .cta-row{margin-top:18px}
+.hero-photo{border-radius:20px;overflow:hidden;box-shadow:0 18px 44px rgba(30,42,28,.22)}
+.hero-photo img{width:100%;height:180px;object-fit:cover}
+.hero-photo .ph-tag{background:var(--ink);color:var(--gold);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;padding:9px 14px}
+/* sections */
+section{padding:34px 0}
+.sec-head{max-width:680px;margin-bottom:24px}
+.sec-head h2{font-size:clamp(26px,3vw,34px);margin-top:10px}
+.sec-head p{color:var(--mut);margin-top:10px;font-size:16px}
+/* cardapio: lista densa */
+.areas{background:var(--ink);color:#eef2e6}
+.areas h2{color:#fff}
+.areas h2 em{color:var(--amber)}
+.areas .sec-head p{color:#b9c4ae}
+.grupo{margin-bottom:28px}
+.grupo:last-of-type{margin-bottom:0}
+.ghead{display:flex;align-items:baseline;gap:14px;border-top:1px solid rgba(201,162,39,.28);padding-top:16px;margin-bottom:6px}
+.grupo:first-of-type .ghead{border-top:0;padding-top:0}
+.ghead .num{font-family:'Fraunces',serif;font-size:30px;color:var(--gold);line-height:1}
+.ghead h3{color:#fff;font-size:22px}
+.ghead span{color:#b9c4ae;font-size:13px}
+.mrow{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.mrow:last-child{border-bottom:0}
+.mrow .mthumb{width:56px;height:56px;object-fit:cover;border-radius:12px}
+.mrow h4{font-family:'Fraunces',serif;font-size:18px;line-height:1.2;color:#fff}
+.mrow p{font-size:13px;color:#b9c4ae;margin-top:2px}
+.mright{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.mrow .price{font-family:'Fraunces',serif;font-size:21px;font-weight:700;color:var(--amber);white-space:nowrap}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:32px;height:32px;border-radius:50%;border:2px solid rgba(201,162,39,.7);background:transparent;font-size:17px;font-weight:800;color:#fff;cursor:pointer;line-height:1;transition:.2s}
+.stepper button:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.stepper .qty{font-size:16px;font-weight:800;min-width:22px;text-align:center;color:#fff}
+.foto-note{font-size:12px;color:#b9c4ae;margin-top:16px}
