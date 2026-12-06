@@ -78,3 +78,83 @@ section{padding:34px 0}
 .stepper button:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}
 .stepper .qty{font-size:16px;font-weight:800;min-width:22px;text-align:center;color:#fff}
 .foto-note{font-size:12px;color:#b9c4ae;margin-top:16px}
+  .monte{background:rgba(201,162,39,.12);border:1px solid rgba(201,162,39,.4);border-radius:14px;padding:14px 16px;margin:18px 0 4px}
+.monte b{color:var(--gold);font-size:15px}
+.monte p{font-size:14px;color:#d8cfc0;margin-top:4px}
+/* carrinho */
+.cart{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:24px;color:var(--ink)}
+.cart h3{font-size:24px;margin-bottom:4px}
+.cart .cart-sub{font-size:14px;color:var(--mut);margin-bottom:16px}
+.cart-empty{color:var(--mut);font-size:15px;padding:14px 0}
+.cart-line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.cart-line .cl-name{font-weight:700}
+.cart-line .cl-qty{color:var(--mut);font-size:14px}
+.cart-line .cl-total{font-weight:800;white-space:nowrap}
+.cart-line .cl-rm{background:none;border:0;color:var(--fire);font-weight:800;cursor:pointer;font-size:14px;padding:4px 8px}
+.cart-total{display:flex;justify-content:space-between;align-items:center;padding:18px 0 6px;font-size:19px}
+.cart-total b{font-family:'Fraunces',serif;font-size:26px;color:var(--fire)}
+.cart label{display:block;font-size:13px;font-weight:700;color:var(--ink);margin:14px 0 6px}
+.cart input{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px 14px;font:inherit;font-size:15px;background:var(--ivory);color:var(--ink)}
+.cart .btn{width:100%;justify-content:center;margin-top:20px}
+.cart .pix-note{text-align:center;font-size:13px;color:var(--mut);margin-top:12px}
+.pay-opt{display:flex;gap:18px;flex-wrap:wrap;padding:4px 0 2px}
+.pay-opt label{display:inline-flex;align-items:center;gap:6px;margin:0;font-weight:600;font-size:15px}
+.pay-opt input{width:auto;padding:0}
+.pay-note{font-size:13px;color:var(--mut);margin-top:8px}
+.cart label .opt{font-weight:400;color:var(--mut)}
+.cart textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px 14px;font:inherit;font-size:15px;background:var(--ivory);color:var(--ink);resize:vertical}
+/* como funciona + infos */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:st}
+.step{position:relative;padding-top:36px}
+.step::before{counter-increment:st;content:"0" counter(st);position:absolute;top:0;left:0;font-family:'Fraunces',serif;font-size:32px;color:var(--fire);font-weight:600}
+.step h3{font-size:18px;margin-bottom:6px}
+.step p{font-size:14px;color:var(--mut)}
+.info-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.info-cell{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.info-cell b{display:block;color:var(--fire);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}
+.info-cell span{font-size:15px;font-weight:700}
+/* onde estamos */
+.onde{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.onde-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:center}
+.map-frame{border-radius:20px;overflow:hidden;box-shadow:0 14px 36px rgba(30,42,28,.18)}
+.map-frame img{width:100%;height:auto}
+  .onde h2{font-size:clamp(26px,3vw,34px);margin:10px 0 14px}
+.addr{font-size:17px;font-weight:700;line-height:1.5;margin-bottom:20px}
+.onde .btn{margin-bottom:6px}
+/* diferenciais */
+.diff{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.diff-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.diff-item{padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--ivory)}
+.diff-item .ic{width:38px;height:38px;border-radius:10px;background:var(--ink);color:var(--gold);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.diff-item .ic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.diff-item h3{font-size:17px;margin-bottom:6px}
+.diff-item p{font-size:13px;color:var(--mut)}
+/* faq */
+.faq{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.faq-list{max-width:780px}
+.faq-item{border:1px solid var(--line);border-radius:16px;background:var(--ivory);margin-bottom:10px;overflow:hidden}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:0;cursor:pointer;padding:12px 18px;font:inherit;font-size:16px;font-weight:700;color:var(--ink);text-align:left}
+.faq-q .plus{font-family:'Fraunces',serif;font-size:24px;color:var(--fire);line-height:1;flex:none;transition:.25s}
+.faq-item.open .faq-q .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-a p{padding:0 18px 14px;font-size:14px;color:var(--mut)}
+/* contato */
+.contato{background:var(--ink);color:#eef2e6}
+.contato h2{color:#fff}
+.contato h2 em{color:var(--amber)}
+.contato-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.c-item{padding:12px 0;border-bottom:1px solid rgba(201,162,39,.25)}
+.c-item b{display:block;color:var(--gold);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.c-item span{font-size:17px;color:#f2f0e4}
+.c-item a{color:#f2f0e4}
+.c-item a:hover{color:var(--gold)}
+.pix-box{background:#fff;border-radius:22px;padding:22px;color:var(--ink)}
+.pix-box h3{font-size:22px;margin-bottom:6px}
+.pix-box p{font-size:14px;color:var(--mut);margin-bottom:20px}
+.pix-box .btn{width:100%;justify-content:center}
+/* footer */
+footer{background:var(--ink-d);color:#9d968a;padding:28px 0 20px;font-size:14px}
+.ft-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{color:#f2f0e4;font-family:'Fraunces',serif;font-size:18px}
+.foot-brand img{height:64px;width:auto;border-radius:8px;margin-bottom:12px}
+.ft-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:18px;padding-top:14px;text-align:center;font-size:13px}
